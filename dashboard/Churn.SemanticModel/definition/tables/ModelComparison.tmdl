@@ -1,0 +1,46 @@
+table ModelComparison
+	lineageTag: 64ec1848-6441-4564-94ba-02cfc76caa2e
+
+	column Model
+		dataType: string
+		lineageTag: 973a8af5-4962-4ac3-8d2d-b6a928e0d74d
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Accuracy
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f7db6df0-8b11-4674-a09b-d03603606a4d
+		summarizeBy: none
+		sourceColumn: Accuracy
+
+	column 'Churn Precision'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 914c4ca3-10b1-4fdc-8e05-d968bcfb18bf
+		summarizeBy: none
+		sourceColumn: Churn Precision
+
+	column 'Churn Recall'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 532a265c-a3ac-45c2-93af-26808c717c9d
+		summarizeBy: none
+		sourceColumn: Churn Recall
+
+	column 'Churn F1'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8fb3f71b-f0a7-48e6-8a3c-ec4b458e2afe
+		summarizeBy: none
+		sourceColumn: Churn F1
+
+	partition ModelComparison = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("TY27CoNAFER/RawXmd279/UDqVLZikVIRCziguv/IyspwsApZmDONPXPsm713N7duKzHUutW9j5gMGYygD0RAPeAgSm1IVqWyPQjBwySs/3F5zD142v/lG/3KMdSz3boWcUQWT2LOLUmCRQg8wgGN4VSIqg06c3bpyaeIxuUBXGeLw==", BinaryEncoding.Base64), Compression.Deflate)),
+				    Source = Table.FromRows(Rows, {"Model", "Accuracy", "Churn Precision", "Churn Recall", "Churn F1"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Model", type text}, {"Accuracy", type number}, {"Churn Precision", type number}, {"Churn Recall", type number}, {"Churn F1", type number}}, "en-US")
+				in
+				    Typed

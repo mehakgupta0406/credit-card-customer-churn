@@ -1,0 +1,35 @@
+table ModelMetrics
+	lineageTag: 701d6288-4a30-4bdf-a3a4-456d29c23409
+
+	measure 'Metric Score' = AVERAGE(ModelMetrics[Score])
+		formatString: 0.0%
+		lineageTag: 2d0bf693-b3b9-46ab-bfec-f47c2c8154cb
+
+	column Model
+		dataType: string
+		lineageTag: c1c06232-bff7-4e97-bd79-c058046b2d9b
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Metric
+		dataType: string
+		lineageTag: 3c691bff-42bb-45b2-b574-63accde5e31d
+		summarizeBy: none
+		sourceColumn: Metric
+
+	column Score
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b10214b1-2a44-4932-8f05-f31dc3b67b5b
+		summarizeBy: none
+		sourceColumn: Score
+
+	partition ModelMetrics = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("hZAxC4NADIX/ijiL5LxLLhlLwalDcRUHuR5WaBVOHfrvi9qhiCKBN4T3ePlSlvGtb9phbF1U+Cb4YWj7Lk7ii3NTqN0nTiBlRM0AKJkGAJEqOUpdn1Poonvwrl03kKLOzvyFd/XrtTQpNqRQ/xTPkrmaU2QM/81yX1F3j/4d5X3ww7jhEWOJQaEVQyR6z74DIhmBBdAsChBwt2XLY3WmwdL8uEWPMysJK8skRiGDRQJVVV8=", BinaryEncoding.Base64), Compression.Deflate)),
+				    Source = Table.FromRows(Rows, {"Model", "Metric", "Score"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Model", type text}, {"Metric", type text}, {"Score", type number}}, "en-US")
+				in
+				    Typed

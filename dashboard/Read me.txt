@@ -1,0 +1,39 @@
+If using the ZIP download: right-click the ZIP and choose Extract All.
+Open Churn.pbip from the extracted folder, not from inside the ZIP.
+
+CREDIT CARD CUSTOMER CHURN REPORT
+
+Open Churn.pbip in Power BI Desktop. This is an editable Power BI
+Project, with its data included. Keep its Report and SemanticModel
+folders beside it. To share the report as one PBIX file, use
+File > Save as in Power BI Desktop and choose the PBIX file type.
+
+Pages
+1. Customer overview: all 10,127 customers, historical churn, customer
+   groups, an inactivity line, a status donut, and segment filters.
+2. Model performance: Logistic Regression and Random Forest results on
+   the same 2,026 test customers, including prediction mistakes.
+3. What the forest learned: the 10 largest feature importance scores.
+4. Test customer explorer: filter and inspect individual test predictions.
+
+Hover over charts for details. Filters update visuals on their page.
+Clear a filter to return to all customers. The overview's narrative
+describes the overall dataset, rather than a selected subgroup.
+
+Data scope
+The report includes an embedded snapshot of the supplied notebook CSV
+exports, with copies under Source data. It does not retrain models or
+automatically read later CSV changes when refreshed.
+
+There is no dated outcome sequence in this dataset. The line chart
+connects inactivity groups and is not a time trend. Churn scores are
+not calibrated probabilities of future churn. Feature importance does
+not prove causation or show the direction of an effect.
+
+Checks
+Full population: 10,127 customers, 1,627 churned, 8,500 retained.
+Test population: 2,026 customers, 325 actual churners.
+Random Forest: 238 caught, 87 missed, 19 false alarms, 1,682 correct stays.
+Customer IDs were unique and test labels matched the full dataset.
+
+Source: https://github.com/mehakgupta0406/credit-card-customer-churn

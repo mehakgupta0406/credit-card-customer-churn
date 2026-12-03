@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Churn"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a8ae52a0-5244-4e99-ae1a-2c0f9e493228"
+  }
+}

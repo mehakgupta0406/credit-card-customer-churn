@@ -1,13 +1,15 @@
 # Credit Card Customer Churn Analysis and Prediction
 
-Analyze credit card customer attrition with Python and SQL, build a churn classifier, and prepare insights for a Power BI report.
+Analyze credit card customer attrition with Python and SQL, compare churn classifiers, and explore the results in an interactive Power BI dashboard.
 
-**Status:** Exploratory analysis, SQL segmentation, and Logistic Regression training and evaluation are complete. Random Forest comparison, customer risk exports, and Power BI reporting are next.
+**Status:** Exploratory analysis, SQL segmentation, Logistic Regression and Random Forest evaluation, prediction exports, and the four-page Power BI dashboard are complete.
+
+**[Download the Power BI dashboard](dashboard/Churn-Dashboard.zip?raw=true)** · [Dashboard files and opening instructions](dashboard/README.md)
 
 | Notebook | Contents | Open |
 | --- | --- | --- |
 | [01_data_analysis.ipynb](01_data_analysis.ipynb) | Data checks, preparation, charts, and SQL segmentation | [Google Colab](https://colab.research.google.com/github/mehakgupta0406/credit-card-customer-churn/blob/main/01_data_analysis.ipynb) |
-| [02_model_training.ipynb](02_model_training.ipynb) | Train/test split, encoding, scaling, Logistic Regression, and evaluation | [Google Colab](https://colab.research.google.com/github/mehakgupta0406/credit-card-customer-churn/blob/main/02_model_training.ipynb) |
+| [02_model_training.ipynb](02_model_training.ipynb) | Train/test split, encoding, Logistic Regression, Random Forest, evaluation, and exports | [Google Colab](https://colab.research.google.com/github/mehakgupta0406/credit-card-customer-churn/blob/main/02_model_training.ipynb) |
 
 ## Business objective
 
@@ -40,7 +42,7 @@ The derived target, `Churn`, is **1 for attrited customers** and **0 for existin
 | Matplotlib | Comparison charts and confusion matrix |
 | SQLite and SQL | Customer segmentation and churn-rate calculations |
 | scikit-learn | Train/test splitting, encoding, scaling, classification, and evaluation |
-| Power BI — planned | Interactive reporting |
+| Power BI | Four-page interactive customer churn dashboard |
 
 ## Analysis completed
 
@@ -104,7 +106,22 @@ The model identified **266 of 325 churners** and missed **59**. Of the **500 cus
 
 Predicting that every test customer stayed would achieve **83.96% accuracy** but **zero churn recall**. The test-set average-precision baseline is approximately **0.160**, reflecting its churn proportion. ROC-AUC measures ranking rather than accuracy, and average precision is distinct from trapezoidal PR-AUC.
 
-The results establish a baseline, not a finalized operational model. Random Forest has not yet been evaluated in the uploaded notebook. Any threshold tuning or model selection should use training-set validation or cross-validation, preserving an untouched holdout for final assessment.
+These results support model comparison; they do not establish a finalized operational model. Any threshold tuning or model selection should use training-set validation or cross-validation, preserving an untouched holdout for final assessment.
+
+## Random Forest and Power BI results
+
+Both models were evaluated on the same 2,026 held-out test customers at their default decision settings.
+
+| Model | Accuracy | Churn precision | Churn recall | Churn F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Logistic Regression | 85.5% | 53.2% | 81.8% | 0.645 |
+| Random Forest | 94.8% | 92.6% | 73.2% | 0.818 |
+
+Random Forest caught **238 of 325 churners**, missed **87**, and produced **19 false alarms**. Logistic Regression caught more churners, while Random Forest produced more reliable alerts. The preferred approach depends on the cost of missed churn and the team's contact capacity.
+
+The [Power BI dashboard](dashboard/README.md) includes **Customer overview**, **Model performance**, **What the forest learned**, and **Test customer explorer** pages. It uses a sage, white, blue, and teal palette, with KPI cards, bar and line charts, donuts, filters, and tooltips.
+
+To open it, **[download the ZIP](dashboard/Churn-Dashboard.zip?raw=true)**, extract it completely, and open **Churn.pbip** in Power BI Desktop. Keep the accompanying report and model folders together. The package includes the exported data snapshot; see the [opening instructions and data notes](dashboard/README.md).
 
 ## Run the notebooks
 
@@ -132,11 +149,10 @@ SQLite support is included with Python. The analysis notebook creates `customer_
 
 ## Next steps
 
-- Train and evaluate Random Forest using a consistent validation strategy.
-- Compare models using churn precision, recall, F1, average precision, and ROC-AUC.
+- Validate model and threshold choices using cross-validation on training data.
 - Explore decision thresholds using validation data and an explicit retention-contact capacity or cost assumption.
-- Generate customer risk scores, assess probability calibration, and prepare report tables.
-- Build a Power BI report covering historical churn, customer segments, and model results.
+- Assess probability calibration before treating model scores as probabilities.
+- Validate future churn performance with dated customer outcomes and measure retention impact.
 
 ## Limitations
 

@@ -1,0 +1,35 @@
+table TopFeatures
+	lineageTag: c51676a4-00f6-42d1-86e0-f42ab0225b5a
+
+	measure 'Feature Importance' = SUM(TopFeatures[Importance])
+		formatString: 0.0%
+		lineageTag: 4f984ef5-823b-4bb8-845b-aaa8b5c71aa7
+
+	column Feature
+		dataType: string
+		lineageTag: 94d3b36e-434a-4e9b-bbbc-e5ad628e2f7c
+		summarizeBy: none
+		sourceColumn: Feature
+
+	column Importance
+		dataType: double
+		formatString: 0.000
+		lineageTag: 7c37a1bf-6055-4cdf-916a-ecab772ab4bf
+		summarizeBy: none
+		sourceColumn: Importance
+
+	column 'Feature Label'
+		dataType: string
+		lineageTag: d9fbefa9-bf67-445b-ab2b-e56b8b299055
+		summarizeBy: none
+		sourceColumn: Feature Label
+
+	partition TopFeatures = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("bZDBbhshFEV/ZcR6VPF4D3gsnVlFatUmcleRhfBk5EFlmMjGU7VfXw1OXKfNigX3HC736Uls5xKS3x5DPvnNVEQrP4Ezjq2VBIwMWptW1PvQlzjnJkzzORexa9/D3SuLzqFmJIfaEb5H+3/Ix2GZ0xLzwd+FVHFJkpRicgbAoFKtuGaafUgh98MN3xXfjfngH8g/wMpLR2DBkAMgZCPhg/ebfgz5cNFsloP/XmKKv8Ma8I/rUUVGW2e0ZWAJzjG1ojsOz7E057/xmyab6b8qBglYkQWlDBN9NGJzU+VtkVTVpzG++K7OtbqIURlSltgAOaRWfDvOz+e+nJqfsYzNPuQf1w99fRmy387+7vyrwii1kmzYgWSSWqtWbJYQU9inoenrryr7Zc5lPPn7vHZcBg/KT3N+VRChYSQLWpNF3Yq3WDNVrBouE/nPcYqX3iilA0RUGq0EJ/k6Y6qZ3e4P", BinaryEncoding.Base64), Compression.Deflate)),
+				    Source = Table.FromRows(Rows, {"Feature", "Importance", "Feature Label"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Feature", type text}, {"Importance", type number}, {"Feature Label", type text}}, "en-US")
+				in
+				    Typed

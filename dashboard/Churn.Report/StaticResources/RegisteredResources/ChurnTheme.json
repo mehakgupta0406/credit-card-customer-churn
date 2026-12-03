@@ -1,0 +1,27 @@
+{
+  "name": "ChurnTheme",
+  "dataColors": [
+    "#168EDB",
+    "#379B9C",
+    "#7252A3",
+    "#B86A56",
+    "#A2B58A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#2F3C3A",
+  "tableAccent": "#168EDB",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#2F3C3A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#64726D"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#2F3C3A"
+    }
+  }
+}
