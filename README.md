@@ -14,6 +14,7 @@ An end-to-end project that explores credit card customer churn, compares Logisti
 | --- | --- | --- |
 | [01_data_analysis.ipynb](01_data_analysis.ipynb) | Data checks, preparation, charts, and SQL segmentation | [Google Colab](https://colab.research.google.com/github/mehakgupta0406/credit-card-customer-churn/blob/main/01_data_analysis.ipynb) |
 | [02_model_training.ipynb](02_model_training.ipynb) | Train/test split, encoding, Logistic Regression, Random Forest, evaluation, and exports | [Google Colab](https://colab.research.google.com/github/mehakgupta0406/credit-card-customer-churn/blob/main/02_model_training.ipynb) |
+| [03_model_validation.ipynb](03_model_validation.ipynb) | Training-only cross-validation, sigmoid calibration, threshold selection, and reused-test evaluation | [Google Colab](https://colab.research.google.com/github/mehakgupta0406/credit-card-customer-churn/blob/main/03_model_validation.ipynb) |
 
 ## Business objective
 
@@ -139,6 +140,20 @@ Random Forest caught **238 of 325 churners**, missed **87**, and produced **19 f
 
 Transaction amount and transaction count had the largest Random Forest importance scores, together accounting for approximately **39.1% of total feature importance**. These scores describe the trained model; they do not establish causes or show whether higher feature values increase churn.
 
+## Extended model validation
+
+[Notebook 03](03_model_validation.ipynb) adds three improvements to the original comparison:
+
+- **Cross-validation:** five stratified outer folds compare both models. Preprocessing is fitted inside each fold, and the report shows fold means and standard deviations.
+- **Probability calibration:** compares the original pipelines with sigmoid calibration fitted through three inner folds. Reliability curves, Brier score, and log loss assess probability quality. Calibration is tested rather than assumed to improve the model.
+- **Threshold selection:** chooses a cutoff using training out-of-fold scores and an editable, illustrative cost assumption: a missed churner costs five units and a false alarm costs one. These are relative scenario weights, not measured financial costs.
+
+The candidate is selected by lowest mean outer-fold log loss, with average precision as a tie-breaker. Its threshold is frozen before evaluating on the existing test set. **That test set has already been examined**, so new results are described as reused-test comparisons, not a fresh untouched final assessment. A new external dataset is needed for stronger independent validation.
+
+Run notebook 03 independently with `bank_churn_prepared.csv`; from a Git clone it also finds the supplied snapshot. It writes separate metrics, predictions, calibration and threshold plots, and a versioned run summary to `validation_results/`. These exports do not replace the baseline results shown in Power BI.
+
+The [Model validation workflow](https://github.com/mehakgupta0406/credit-card-customer-churn/actions/workflows/model-validation.yml) runs it in a fresh Linux environment. A successful run provides the executed notebook and generated files under the **model-validation-results** artifact (retained for 30 days). The reference dependencies are in [requirements-validation.txt](requirements-validation.txt).
+
 ## Power BI dashboard
 
 The dashboard uses a sage, white, blue, and teal palette, with KPI cards, bar charts, a line chart, donut charts, filters, and hover tooltips.
@@ -189,7 +204,9 @@ The report embeds a snapshot of the supplied notebook exports. Refresh reloads t
 | --- | --- |
 | [01_data_analysis.ipynb](01_data_analysis.ipynb) | Data preparation, visual exploration, and SQL segmentation |
 | [02_model_training.ipynb](02_model_training.ipynb) | Logistic Regression, Random Forest, evaluation, feature importance, and exports |
+| [03_model_validation.ipynb](03_model_validation.ipynb) | Cross-validation, probability calibration, and threshold selection |
 | [requirements.txt](requirements.txt) | Python library requirements for running the notebooks locally |
+| [requirements-validation.txt](requirements-validation.txt) | Reference dependencies used by the validation workflow |
 | [dashboard/](dashboard/) | Editable Power BI project, report definition, semantic model, and opening guide |
 | [dashboard/Churn-Dashboard.zip](dashboard/Churn-Dashboard.zip?raw=true) | Complete downloadable dashboard package |
 | [dashboard/screenshots/](dashboard/screenshots/) | Screenshots of all four dashboard pages |
@@ -215,15 +232,14 @@ SQLite support is included with Python. The analysis notebook creates `customer_
 
 Download cells detect whether Colab is available. In Colab they download the exports; locally they display the saved filenames and continue without requiring `google.colab`. Both notebooks must be run in order from a fresh session. The requirement ranges are not a version lock, so exact model scores can vary across library versions.
 
-## Next steps
+## Remaining improvements
 
-- Validate model and threshold choices using cross-validation on training data.
-- Explore decision thresholds using validation data and an explicit retention-contact capacity or cost assumption.
-- Assess probability calibration before treating model scores as probabilities.
+- Replace illustrative threshold costs with bank-provided costs or contact capacity.
+- Assess calibration and performance on a new independent, dated customer dataset.
 - Validate future churn performance with dated customer outcomes and measure retention impact.
 
 ## Limitations
 
 The dataset is a customer snapshot without a dated sequence of outcomes. It supports retrospective churn classification, but cannot verify whether currently existing customers later leave or establish a specific future prediction window.
 
-The classes are imbalanced, so accuracy alone is insufficient. Class-weighted model scores should not be treated as calibrated future churn probabilities without additional assessment. Retention impact would require a separate experiment.
+The classes are imbalanced, so accuracy alone is insufficient. Notebook 03 evaluates calibration on this snapshot; it does not establish calibrated probabilities of future churn. Candidate and threshold selection use training validation outcomes, so those selection scores are not independent final estimates. Retention impact would require a separate experiment.

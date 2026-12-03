@@ -1,0 +1,40 @@
+name: Model validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '03_model_validation.ipynb'
+      - 'requirements-validation.txt'
+      - 'scripts/run_validation.py'
+      - '.github/workflows/model-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-validation.txt
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements-validation.txt
+      - name: Run cross-validation, calibration, and threshold selection
+        run: python scripts/run_validation.py
+      - name: Save executed notebook and validation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-validation-results
+          path: validation_results/
+          if-no-files-found: error
+          retention-days: 30

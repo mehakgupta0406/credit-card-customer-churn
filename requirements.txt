@@ -1,6 +1,7 @@
 # Install with: python -m pip install -r requirements.txt
 # Compatible version ranges; this is not a locked environment.
 pandas>=2.2,<4
+numpy>=1.26,<3
 matplotlib>=3.9,<4
 scikit-learn>=1.6,<2
 Jinja2>=3.1.6,<4

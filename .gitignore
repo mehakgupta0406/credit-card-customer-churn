@@ -1,0 +1,10 @@
+# Regenerated notebook outputs and local working data
+validation_results/
+__pycache__/
+.ipynb_checkpoints/
+/BankChurners.csv
+/bank_churn_prepared.csv
+/churn_test_results.csv
+/model_comparison.csv
+/feature_importance.csv
+/customer_churn.db
