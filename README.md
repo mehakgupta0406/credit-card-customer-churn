@@ -8,6 +8,8 @@ An end-to-end project that explores credit card customer churn, compares Logisti
 
 **[Download the Power BI dashboard](dashboard/Churn-Dashboard.zip?raw=true)** · [Dashboard files and opening instructions](dashboard/README.md)
 
+[![Customer overview dashboard preview](dashboard/screenshots/customer-overview.png)](#power-bi-dashboard)
+
 | Notebook | Contents | Open |
 | --- | --- | --- |
 | [01_data_analysis.ipynb](01_data_analysis.ipynb) | Data checks, preparation, charts, and SQL segmentation | [Google Colab](https://colab.research.google.com/github/mehakgupta0406/credit-card-customer-churn/blob/main/01_data_analysis.ipynb) |
@@ -148,6 +150,28 @@ The dashboard uses a sage, white, blue, and teal palette, with KPI cards, bar ch
 | **What the forest learned** | Four importance summary cards, the top 10 features, a top-five mix donut, and a ranked table |
 | **Test customer explorer** | Individual test predictions, actual outcomes, model scores, and result and card filters |
 
+### Dashboard screenshots
+
+The customer overview preview appears at the top of this README. The remaining pages are shown below. Download the project to use the filters and tooltips.
+
+#### Model performance
+
+Compare both classifiers and inspect Random Forest's prediction outcomes.
+
+![Model performance: Logistic Regression and Random Forest metrics, outcome donut, and prediction counts](dashboard/screenshots/model-performance.png)
+
+#### What the forest learned
+
+Explore the top features used by Random Forest, their combined importance, and ranked detail.
+
+![Random Forest feature importance: summary cards, top 10 bar chart, top-five donut, and ranked table](dashboard/screenshots/feature-importance.png)
+
+#### Test customer explorer
+
+Inspect individual test predictions alongside actual outcomes and customer activity.
+
+![Test customer explorer: customer predictions table, filters, prediction outcomes, recall, and false alarms](dashboard/screenshots/test-customer-explorer.png)
+
 ### Open the dashboard
 
 1. **[Download the complete dashboard ZIP](dashboard/Churn-Dashboard.zip?raw=true)**.
@@ -167,6 +191,7 @@ The report embeds a snapshot of the supplied notebook exports. Refresh reloads t
 | [02_model_training.ipynb](02_model_training.ipynb) | Logistic Regression, Random Forest, evaluation, feature importance, and exports |
 | [dashboard/](dashboard/) | Editable Power BI project, report definition, semantic model, and opening guide |
 | [dashboard/Churn-Dashboard.zip](dashboard/Churn-Dashboard.zip?raw=true) | Complete downloadable dashboard package |
+| [dashboard/screenshots/](dashboard/screenshots/) | Screenshots of all four dashboard pages |
 | [dashboard/Source data/](dashboard/Source%20data/) | Prepared customers, test predictions, model comparison, and feature importance CSVs |
 
 ## Run the notebooks
