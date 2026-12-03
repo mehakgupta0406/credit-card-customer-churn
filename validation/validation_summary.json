@@ -1,0 +1,89 @@
+{
+  "selected_candidate": "Random Forest | sigmoid",
+  "selection_rule": "Lowest mean outer-fold log loss; ties: higher average precision, then name",
+  "selected_threshold": 0.11,
+  "costs": {
+    "missed_churn": 5,
+    "false_alarm": 1
+  },
+  "seed": 42,
+  "training_rows": 8101,
+  "test_rows": 2026,
+  "outer_folds": 5,
+  "calibration_folds": 3,
+  "versions": {
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.3"
+  },
+  "cv_selection": [
+    {
+      "Candidate": "Random Forest | sigmoid",
+      "mean_log_loss": 0.11116574457881492,
+      "mean_average_precision": 0.9400544066085489
+    },
+    {
+      "Candidate": "Random Forest | uncalibrated",
+      "mean_log_loss": 0.13575356035938965,
+      "mean_average_precision": 0.9400544066085489
+    },
+    {
+      "Candidate": "Logistic Regression | sigmoid",
+      "mean_log_loss": 0.23705879885380526,
+      "mean_average_precision": 0.7482552487315808
+    },
+    {
+      "Candidate": "Logistic Regression | uncalibrated",
+      "mean_log_loss": 0.34758047500483463,
+      "mean_average_precision": 0.7482552487315808
+    }
+  ],
+  "reused_test": [
+    {
+      "Policy": "Default 0.50",
+      "Threshold": 0.5,
+      "Accuracy": 0.9545903257650543,
+      "Precision": 0.8870431893687708,
+      "Recall": 0.8215384615384616,
+      "F1": 0.853035143769968,
+      "Average precision": 0.9384997940607489,
+      "ROC AUC": 0.9850033916700583,
+      "Brier score": 0.03395097269353916,
+      "Log loss": 0.11761458734227889,
+      "TN": 1667,
+      "FP": 34,
+      "FN": 58,
+      "TP": 267,
+      "Flagged": 301,
+      "Illustrative cost": 324
+    },
+    {
+      "Policy": "Frozen training-OOF threshold",
+      "Threshold": 0.11,
+      "Accuracy": 0.9471865745310958,
+      "Precision": 0.7780612244897959,
+      "Recall": 0.9384615384615385,
+      "F1": 0.8507670850767085,
+      "Average precision": 0.9384997940607489,
+      "ROC AUC": 0.9850033916700583,
+      "Brier score": 0.03395097269353916,
+      "Log loss": 0.11761458734227889,
+      "TN": 1614,
+      "FP": 87,
+      "FN": 20,
+      "TP": 305,
+      "Flagged": 392,
+      "Illustrative cost": 187
+    }
+  ],
+  "limitations": [
+    "Test set was examined before these extensions; results are reused-test comparisons.",
+    "Training OOF scores guide both candidate and threshold selection; reported selection scores are not independent final estimates.",
+    "Relative costs are illustrative, not measured bank costs or treatment effects.",
+    "Calibration on this snapshot does not establish future churn probabilities.",
+    "Baseline dashboard remains the original exported snapshot."
+  ]
+}

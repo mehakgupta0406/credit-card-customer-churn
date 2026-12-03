@@ -154,6 +154,19 @@ Run notebook 03 independently with `bank_churn_prepared.csv`; from a Git clone i
 
 The [Model validation workflow](https://github.com/mehakgupta0406/credit-card-customer-churn/actions/workflows/model-validation.yml) runs it in a fresh Linux environment. A successful run provides the executed notebook and generated files under the **model-validation-results** artifact (retained for 30 days). The reference dependencies are in [requirements-validation.txt](requirements-validation.txt).
 
+### Verified extended results
+
+The [successful validation run](https://github.com/mehakgupta0406/credit-card-customer-churn/actions/runs/47101733108) selected **Random Forest with sigmoid calibration**. Its mean five-fold validation log loss decreased from **0.1358 to 0.1112**, and mean Brier score decreased from **0.03781 to 0.03095**, compared with the uncalibrated forest.
+
+Using the illustrative 5:1 missed-churn versus false-alarm costs selected a **0.11 threshold from training scores**. For the same calibrated model on the reused test set:
+
+| Policy | Churn recall | Churn precision | Caught | Missed | False alarms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Default threshold 0.50 | 82.15% | 88.70% | 267 | 58 | 34 |
+| Training-selected threshold 0.11 | 93.85% | 77.81% | 305 | 20 | 87 |
+
+The selected threshold catches more churners while producing more false alarms. These are scenario-dependent reused-test results, not a guarantee of future performance. See the permanent [validation report, plots, and executed notebook](validation/README.md), or [download all validation results](validation/model-validation-results.zip?raw=true). The Power BI pages continue to show the original baseline results.
+
 ## Power BI dashboard
 
 The dashboard uses a sage, white, blue, and teal palette, with KPI cards, bar charts, a line chart, donut charts, filters, and hover tooltips.
@@ -207,6 +220,7 @@ The report embeds a snapshot of the supplied notebook exports. Refresh reloads t
 | [03_model_validation.ipynb](03_model_validation.ipynb) | Cross-validation, probability calibration, and threshold selection |
 | [requirements.txt](requirements.txt) | Python library requirements for running the notebooks locally |
 | [requirements-validation.txt](requirements-validation.txt) | Reference dependencies used by the validation workflow |
+| [validation/](validation/) | Verified validation results, calibration and threshold plots, and an executed notebook |
 | [dashboard/](dashboard/) | Editable Power BI project, report definition, semantic model, and opening guide |
 | [dashboard/Churn-Dashboard.zip](dashboard/Churn-Dashboard.zip?raw=true) | Complete downloadable dashboard package |
 | [dashboard/screenshots/](dashboard/screenshots/) | Screenshots of all four dashboard pages |
