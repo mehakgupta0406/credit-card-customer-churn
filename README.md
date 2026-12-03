@@ -1,6 +1,8 @@
-# Credit Card Customer Churn Analysis and Prediction
+# Credit Card Customer Churn Analysis & Prediction
 
-Analyze credit card customer attrition with Python and SQL, compare churn classifiers, and explore the results in an interactive Power BI dashboard.
+**Python · SQL · Machine Learning · Power BI**
+
+An end-to-end project that explores credit card customer churn, compares Logistic Regression and Random Forest, and presents the findings in a four-page interactive Power BI dashboard.
 
 **Status:** Exploratory analysis, SQL segmentation, Logistic Regression and Random Forest evaluation, prediction exports, and the four-page Power BI dashboard are complete.
 
@@ -13,9 +15,12 @@ Analyze credit card customer attrition with Python and SQL, compare churn classi
 
 ## Business objective
 
-Identify customer characteristics and account activity patterns associated with churn. Estimate churn risk to help a retention team prioritize customers for investigation and outreach.
+Customer churn means a customer stops using a company's services. This project examines account activity and customer characteristics associated with leaving, and compares models that could help a retention team prioritize customers for investigation.
+
+The dataset already records who stayed and who left. The models learn from a training group, then predict outcomes for a separate test group. Comparing these predictions with the known outcomes shows how well each model performs on unseen customers from this dataset.
 
 The analysis addresses:
+
 - How common is churn?
 - How do transaction activity and inactivity differ between existing and attrited customers?
 - How does churn vary by card category, product count, contact frequency, credit utilization, and account tenure?
@@ -77,6 +82,8 @@ The modeling notebook loads `bank_churn_prepared.csv`, containing 10,127 rows an
 5. Fitted the encoder on training data only and reused it for the test set.
 6. Trained a pipeline with `StandardScaler(with_mean=False)` and `LogisticRegression(class_weight="balanced", max_iter=2000, random_state=42)`.
 7. Learned scaling from training data only, then evaluated predictions and ranking scores on the held-out test set.
+8. Trained `RandomForestClassifier(n_estimators=200, class_weight="balanced", random_state=42, n_jobs=-1)` on the encoded inputs.
+9. Compared both models on the same test customers and exported predictions, model metrics, and feature importance for Power BI.
 
 Class weighting gives more weight to the smaller churned group. It does not guarantee higher precision or calibrated probabilities.
 
@@ -108,7 +115,7 @@ Predicting that every test customer stayed would achieve **83.96% accuracy** but
 
 These results support model comparison; they do not establish a finalized operational model. Any threshold tuning or model selection should use training-set validation or cross-validation, preserving an untouched holdout for final assessment.
 
-## Random Forest and Power BI results
+## Model comparison
 
 Both models were evaluated on the same 2,026 held-out test customers at their default decision settings.
 
@@ -119,9 +126,48 @@ Both models were evaluated on the same 2,026 held-out test customers at their de
 
 Random Forest caught **238 of 325 churners**, missed **87**, and produced **19 false alarms**. Logistic Regression caught more churners, while Random Forest produced more reliable alerts. The preferred approach depends on the cost of missed churn and the team's contact capacity.
 
-The [Power BI dashboard](dashboard/README.md) includes **Customer overview**, **Model performance**, **What the forest learned**, and **Test customer explorer** pages. It uses a sage, white, blue, and teal palette, with KPI cards, bar and line charts, donuts, filters, and tooltips.
+| Prediction outcome | Logistic Regression | Random Forest |
+| --- | ---: | ---: |
+| Correctly identified customers who left | 266 | 238 |
+| Missed customers who left | 59 | 87 |
+| False alarms: stayed but predicted to leave | 234 | 19 |
+| Correctly identified customers who stayed | 1,467 | 1,682 |
 
-To open it, **[download the ZIP](dashboard/Churn-Dashboard.zip?raw=true)**, extract it completely, and open **Churn.pbip** in Power BI Desktop. Keep the accompanying report and model folders together. The package includes the exported data snapshot; see the [opening instructions and data notes](dashboard/README.md).
+**Precision** asks: of the customers flagged, how many actually left? **Recall** asks: of the customers who left, how many did we catch? **F1** combines precision and recall into one score.
+
+Transaction amount and transaction count had the largest Random Forest importance scores, together accounting for approximately **39.1% of total feature importance**. These scores describe the trained model; they do not establish causes or show whether higher feature values increase churn.
+
+## Power BI dashboard
+
+The dashboard uses a sage, white, blue, and teal palette, with KPI cards, bar charts, a line chart, donut charts, filters, and hover tooltips.
+
+| Page | What you can explore |
+| --- | --- |
+| **Customer overview** | Customer totals, churn rate, product relationships, inactivity groups, age groups, and segment filters |
+| **Model performance** | Model metrics, customers caught and missed, false alarms, and prediction outcomes |
+| **What the forest learned** | Four importance summary cards, the top 10 features, a top-five mix donut, and a ranked table |
+| **Test customer explorer** | Individual test predictions, actual outcomes, model scores, and result and card filters |
+
+### Open the dashboard
+
+1. **[Download the complete dashboard ZIP](dashboard/Churn-Dashboard.zip?raw=true)**.
+2. Right-click the downloaded ZIP and select **Extract All**.
+3. Open **Churn.pbip** from the extracted folder in Power BI Desktop on Windows.
+4. Keep the accompanying **Churn.Report** and **Churn.SemanticModel** folders beside the project file.
+
+This is an editable **Power BI project (.pbip)**. GitHub stores the files; open the project in Power BI Desktop to use the interactive visuals. The ZIP includes the loaded model cache. If opening the source project from a Git clone, select **Refresh** to load the embedded snapshot. See the [dashboard guide](dashboard/README.md) for compatibility and data notes.
+
+The report embeds a snapshot of the supplied notebook exports. Refresh reloads that snapshot; it does not retrain the models or automatically import later CSV edits. The inactivity line connects customer groups, not dates.
+
+## Repository contents
+
+| File or folder | Purpose |
+| --- | --- |
+| [01_data_analysis.ipynb](01_data_analysis.ipynb) | Data preparation, visual exploration, and SQL segmentation |
+| [02_model_training.ipynb](02_model_training.ipynb) | Logistic Regression, Random Forest, evaluation, feature importance, and exports |
+| [dashboard/](dashboard/) | Editable Power BI project, report definition, semantic model, and opening guide |
+| [dashboard/Churn-Dashboard.zip](dashboard/Churn-Dashboard.zip?raw=true) | Complete downloadable dashboard package |
+| [dashboard/Source data/](dashboard/Source%20data/) | Prepared customers, test predictions, model comparison, and feature importance CSVs |
 
 ## Run the notebooks
 
@@ -146,6 +192,8 @@ jupyter notebook
 ```
 
 SQLite support is included with Python. The analysis notebook creates `customer_churn.db`; rerunning the table-loading cell replaces the `customers` table. The CSV must be downloaded separately.
+
+Cells using `google.colab.files` are intended for Colab. When running locally, use the CSV files written to disk instead.
 
 ## Next steps
 
