@@ -189,6 +189,7 @@ The report embeds a snapshot of the supplied notebook exports. Refresh reloads t
 | --- | --- |
 | [01_data_analysis.ipynb](01_data_analysis.ipynb) | Data preparation, visual exploration, and SQL segmentation |
 | [02_model_training.ipynb](02_model_training.ipynb) | Logistic Regression, Random Forest, evaluation, feature importance, and exports |
+| [requirements.txt](requirements.txt) | Python library requirements for running the notebooks locally |
 | [dashboard/](dashboard/) | Editable Power BI project, report definition, semantic model, and opening guide |
 | [dashboard/Churn-Dashboard.zip](dashboard/Churn-Dashboard.zip?raw=true) | Complete downloadable dashboard package |
 | [dashboard/screenshots/](dashboard/screenshots/) | Screenshots of all four dashboard pages |
@@ -199,26 +200,20 @@ The report embeds a snapshot of the supplied notebook exports. Refresh reloads t
 1. Download and unzip `BankChurners.csv` from the dataset source.
 2. Open `01_data_analysis.ipynb` in Jupyter or Google Colab.
 3. Place the CSV in the notebook's working directory. In Colab, upload it to the session's Files panel.
-4. Run the analysis cells from top to bottom.
-5. At the end of the analysis notebook, export the prepared data:
-
-```python
-df.to_csv("bank_churn_prepared.csv", index=False)
-```
-
-6. Open `02_model_training.ipynb` and place the exported CSV in its working directory. For separate Colab sessions, download the prepared CSV from the analysis session and upload it to the modeling session.
-7. Run the modeling cells from top to bottom.
+4. Run the analysis cells from top to bottom. The final cell saves `bank_churn_prepared.csv` and downloads it automatically in Colab.
+5. Open `02_model_training.ipynb` and place the exported CSV in its working directory. For separate Colab sessions, upload the prepared CSV from the analysis session to the modeling session.
+6. Run the modeling cells from top to bottom. The notebook saves `churn_test_results.csv`, `model_comparison.csv`, and `feature_importance.csv`.
 
 For a local environment:
 
 ```bash
-pip install pandas matplotlib scikit-learn jupyter jinja2
+python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
 SQLite support is included with Python. The analysis notebook creates `customer_churn.db`; rerunning the table-loading cell replaces the `customers` table. The CSV must be downloaded separately.
 
-Cells using `google.colab.files` are intended for Colab. When running locally, use the CSV files written to disk instead.
+Download cells detect whether Colab is available. In Colab they download the exports; locally they display the saved filenames and continue without requiring `google.colab`. Both notebooks must be run in order from a fresh session. The requirement ranges are not a version lock, so exact model scores can vary across library versions.
 
 ## Next steps
 
