@@ -10,6 +10,8 @@ An end-to-end project that explores credit card customer churn, compares Logisti
 
 [![Customer overview dashboard preview](dashboard/screenshots/customer-overview.png)](#power-bi-dashboard)
 
+**Preview all five pages:** [Customer overview](dashboard/screenshots/customer-overview.png) · [Model performance](dashboard/screenshots/model-performance.png) · [Feature importance](dashboard/screenshots/feature-importance.png) · [Test customer explorer](dashboard/screenshots/test-customer-explorer.png) · [Calibrated validation](dashboard/screenshots/calibrated-validation.png)
+
 | Notebook | Contents | Open |
 | --- | --- | --- |
 | [01_data_analysis.ipynb](01_data_analysis.ipynb) | Data checks, preparation, charts, and SQL segmentation | [Google Colab](https://colab.research.google.com/github/mehakgupta0406/credit-card-customer-churn/blob/main/01_data_analysis.ipynb) |
@@ -187,7 +189,7 @@ The dashboard uses a sage, white, blue, and teal palette, with KPI cards, bar ch
 | **Model performance** | Model metrics, customers caught and missed, false alarms, and prediction outcomes |
 | **What the forest learned** | Four importance summary cards, the top 10 features, a top-five mix donut, and a ranked table |
 | **Test customer explorer** | Individual test predictions, actual outcomes, model scores, and result and card filters |
-| **Calibrated validation** | Calibrated Random Forest thresholds, precision/recall, alert counts, training CV calibration metrics, and reused-test limitations |
+| **Calibrated validation** | Precision/recall and outcome comparison charts, selected-threshold KPIs, training CV calibration summary, and a decision takeaway panel |
 
 ### Dashboard screenshots
 
@@ -213,9 +215,16 @@ Inspect individual test predictions alongside actual outcomes and customer activ
 
 #### Calibrated validation
 
-Compare two thresholds for the same sigmoid-calibrated Random Forest, inspect alert outcomes, and review training cross-validation calibration metrics. The test set is reused and the 5:1 costs are illustrative.
+The fifth page compares thresholds **0.50** and **0.11** for the same sigmoid-calibrated Random Forest:
 
-![Calibrated validation: threshold comparison, recall and precision, alert outcomes, and training CV metrics](dashboard/screenshots/calibrated-validation.png)
+- **Four KPI cards:** selected-threshold recall (93.85%), precision (77.81%), customers flagged (392), and illustrative cost (187 units).
+- **Two comparison charts:** precision and recall, plus counts of churners caught, missed churners, and false alarms under each threshold.
+- **Calibration summary:** mean log loss and Brier score for four candidates across five training cross-validation folds. Lower scores are better.
+- **Decision takeaway:** threshold 0.11 catches **38 additional churners**, produces **53 additional false alarms**, and requires **91 additional customer reviews**. Illustrative cost decreases from 324 to 187 units (42.3%).
+
+The 0.11 threshold was chosen using training out-of-fold scores with illustrative 5:1 missed-churn/false-alarm costs. These are **reused-test comparisons**, not a fresh independent assessment or measured savings. Choose an operating policy using actual costs and contact capacity.
+
+![Calibrated validation: KPI cards, precision/recall chart, outcome count chart, calibration summary, and decision takeaway](dashboard/screenshots/calibrated-validation.png)
 
 ### Open the dashboard
 

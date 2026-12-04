@@ -20,9 +20,25 @@ The ZIP includes the loaded model cache. When opening the source project from a 
 | Model performance | Logistic Regression versus Random Forest, precision/recall/F1, prediction mistakes, and an outcomes donut |
 | What the forest learned | Four importance summary cards, the top 10 features, top-five mix donut, and ranked detail table |
 | Test customer explorer | Customer-level baseline test predictions, result and card filters, scores, and outcome summaries |
-| Calibrated validation | Separate calibrated Random Forest results: 0.50 vs training-selected 0.11, alert outcomes, precision/recall, and training CV calibration metrics |
+| Calibrated validation | Selected-threshold KPI cards, precision/recall chart, caught/missed/false-alarm count chart, calibration summary, and decision takeaway |
 
-![Calibrated validation page](screenshots/calibrated-validation.png)
+## Calibrated validation page
+
+![Calibrated validation: two comparison charts, calibration summary, and decision takeaway](screenshots/calibrated-validation.png)
+
+The page compares **0.50** with the training-selected **0.11** threshold for the same sigmoid-calibrated Random Forest. KPI cards show the 0.11 policy; both charts compare the two policies. Hover over bars for details. The calibration table shows mean log loss and Brier score across five training folds for the four model candidates.
+
+| Reused-test outcome | Threshold 0.50 | Threshold 0.11 |
+| --- | ---: | ---: |
+| Churn recall | 82.15% | 93.85% |
+| Churn precision | 88.70% | 77.81% |
+| Churners caught | 267 | 305 |
+| Churners missed | 58 | 20 |
+| False alarms | 34 | 87 |
+| Customers flagged | 301 | 392 |
+| Illustrative cost units | 324 | 187 |
+
+The takeaway panel highlights **38 more churners caught**, **53 extra false alarms**, and **91 additional reviews**. Cost units use `5 × missed churners + false alarms`: the 42.3% reduction is an illustrative scenario, not measured savings. Model selection and threshold selection use training validation outcomes; the existing test set has already been examined. Actual costs, contact capacity, and fresh dated outcomes are needed before operational use.
 
 ## Data and interpretation
 
