@@ -1,0 +1,34 @@
+table ValidationOutcomes
+	lineageTag: 766b1df3-9ad3-40a6-83d1-d6cf2118ca2d
+
+	measure 'Outcome Count' = SUM(ValidationOutcomes[Customers])
+		formatString: 0
+		lineageTag: 9ca0b372-7832-4086-9b29-d95a601acbbf
+
+	column Policy
+		dataType: string
+		lineageTag: 5b855838-e7a1-4860-9b44-045f2247e858
+		summarizeBy: none
+		sourceColumn: Policy
+
+	column Outcome
+		dataType: string
+		lineageTag: 584ab4dd-ee87-4c60-8ae9-132498b590d7
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	column Customers
+		dataType: int64
+		lineageTag: 70a2aa5f-5e43-437f-b05a-538b62c59640
+		summarizeBy: none
+		sourceColumn: Customers
+
+	partition ValidationOutcomes = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("bc05CoAwEADAryypg6xH1F6xs7KUFIuuB0SLHP8XrUTTD8w4ipYXCsYDJgqFBNFQWDcP0xbsydYJCVlZaQl/2e/O8fyWqo7CjoxjIEP2uFVePGpgw5PnGTBJ0/ico4rTf51hXH7uutL6Ag==", BinaryEncoding.Base64), Compression.Deflate)),
+				    Source = Table.FromRows(Rows, {"Policy", "Outcome", "Customers"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Policy", type text}, {"Outcome", type text}, {"Customers", Int64.Type}}, "en-US")
+				in
+				    Typed

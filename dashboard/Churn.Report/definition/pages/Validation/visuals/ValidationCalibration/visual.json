@@ -3,9 +3,9 @@
   "name": "ValidationCalibration",
   "position": {
     "x": 24,
-    "y": 556,
+    "y": 544,
     "z": 3100,
-    "height": 172,
+    "height": 192,
     "width": 710,
     "tabOrder": 3100
   },
@@ -88,7 +88,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "14D"
                 }
               }
             }
@@ -101,7 +101,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "14D"
                 }
               }
             },
@@ -255,7 +255,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Training CV means / lower loss and Brier are better'"
+                  "Value": "'Calibration quality / 5-fold training CV means'"
                 }
               }
             },

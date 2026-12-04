@@ -3,9 +3,9 @@
   "name": "ValidationScope",
   "position": {
     "x": 754,
-    "y": 556,
+    "y": 544,
     "z": 3300,
-    "height": 172,
+    "height": 192,
     "width": 502,
     "tabOrder": 3300
   },
@@ -19,11 +19,37 @@
               {
                 "textRuns": [
                   {
-                    "value": "Five outer folds; calibration uses three inner folds.",
+                    "value": "THE THRESHOLD TRADEOFF",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#64726D",
+                      "fontSize": "14pt",
+                      "color": "#2F3C3A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "38 more churners caught / 53 extra false alarms",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13pt",
+                      "color": "#2F3C3A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "91 additional customer reviews at 0.11",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13pt",
+                      "color": "#2F3C3A",
                       "fontWeight": "normal"
                     }
                   }
@@ -32,11 +58,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Selected by mean CV log loss; threshold uses training OOF scores.",
+                    "value": "Illustrative cost: 324 to 187 units (-42.3%)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#64726D",
+                      "fontSize": "13pt",
+                      "color": "#2F3C3A",
                       "fontWeight": "normal"
                     }
                   }
@@ -45,23 +71,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cost assumption: missed churn = 5, false alarm = 1.",
+                    "value": "Use actual costs and contact capacity to choose a policy.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#64726D",
-                      "fontWeight": "normal"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "No fresh holdout or measured retention benefit.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
+                      "fontSize": "12pt",
                       "color": "#64726D",
                       "fontWeight": "normal"
                     }
@@ -80,7 +93,25 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5EEE9'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -19,12 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "0.11 vs 0.50: 38 more churners caught, 53 more false alarms. Cost: 187 vs 324 illustrative units.",
+                    "value": "Model selected by training CV log loss; sigmoid calibration uses 3 inner folds. Threshold selected from training OOF scores (5:1 costs).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#64726D",
-                      "fontWeight": "normal"
+                      "fontSize": "11pt",
+                      "color": "#64726D"
                     }
                   }
                 ]
@@ -32,12 +31,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Historical snapshot only. Baseline model pages remain unchanged; these are not verified future churn probabilities.",
+                    "value": "Reused historical test set / no fresh holdout, verified future churn probabilities, or measured retention benefit.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#64726D",
-                      "fontWeight": "normal"
+                      "fontSize": "11pt",
+                      "color": "#64726D"
                     }
                   }
                 ]
