@@ -10,11 +10,11 @@ An end-to-end project that explores credit card customer churn, compares Logisti
 
 [![Customer overview dashboard preview](dashboard/screenshots/customer-overview.png)](#power-bi-dashboard)
 
-**Preview all five pages:** [Customer overview](dashboard/screenshots/customer-overview.png) · [Model performance](dashboard/screenshots/model-performance.png) · [Feature importance](dashboard/screenshots/feature-importance.png) · [Test customer explorer](dashboard/screenshots/test-customer-explorer.png) · [Calibrated validation](dashboard/screenshots/calibrated-validation.png)
+**Preview all five pages:** [Customer overview](dashboard/screenshots/customer-overview.png) · [Model performance](dashboard/screenshots/model-performance.png) · [Feature importance](dashboard/screenshots/feature-importance.png) · [Test customer explorer](dashboard/screenshots/test-customer-explorer.png) · [Calibrated validation](dashboard/screenshots/calibrated-validation-hd.png)
 
 **Calibrated validation dashboard**
 
-[![Calibrated validation dashboard: selected-threshold KPIs, outcome comparison charts, calibration metrics, and decision takeaway](dashboard/screenshots/calibrated-validation.png)](#calibrated-validation)
+[![Calibrated validation dashboard: selected-threshold KPIs, outcome comparison charts, calibration metrics, and decision takeaway](dashboard/screenshots/calibrated-validation-hd.png)](dashboard/screenshots/calibrated-validation-hd.png)
 
 | Notebook | Contents | Open |
 | --- | --- | --- |
@@ -228,7 +228,7 @@ The fifth page compares thresholds **0.50** and **0.11** for the same sigmoid-ca
 
 The 0.11 threshold was chosen using training out-of-fold scores with illustrative 5:1 missed-churn/false-alarm costs. These are **reused-test comparisons**, not a fresh independent assessment or measured savings. Choose an operating policy using actual costs and contact capacity.
 
-![Calibrated validation: KPI cards, precision/recall chart, outcome count chart, calibration summary, and decision takeaway](dashboard/screenshots/calibrated-validation.png)
+![Calibrated validation: KPI cards, precision/recall chart, outcome count chart, calibration summary, and decision takeaway](dashboard/screenshots/calibrated-validation-hd.png)
 
 ### Open the dashboard
 

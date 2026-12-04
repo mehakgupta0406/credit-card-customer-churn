@@ -24,7 +24,7 @@ The ZIP includes the loaded model cache. When opening the source project from a 
 
 ## Calibrated validation page
 
-![Calibrated validation: two comparison charts, calibration summary, and decision takeaway](screenshots/calibrated-validation.png)
+![Calibrated validation: two comparison charts, calibration summary, and decision takeaway](screenshots/calibrated-validation-hd.png)
 
 The page compares **0.50** with the training-selected **0.11** threshold for the same sigmoid-calibrated Random Forest. KPI cards show the 0.11 policy; both charts compare the two policies. Hover over bars for details. The calibration table shows mean log loss and Brier score across five training folds for the four model candidates.
 
