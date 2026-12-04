@@ -19,7 +19,10 @@ The ZIP includes the loaded model cache. When opening the source project from a 
 | Customer overview | Customer and churn KPIs, product relationships, inactivity groups, status donut, age groups, and segment filters |
 | Model performance | Logistic Regression versus Random Forest, precision/recall/F1, prediction mistakes, and an outcomes donut |
 | What the forest learned | Four importance summary cards, the top 10 features, top-five mix donut, and ranked detail table |
-| Test customer explorer | Customer-level test predictions, result and card filters, scores, and outcome summaries |
+| Test customer explorer | Customer-level baseline test predictions, result and card filters, scores, and outcome summaries |
+| Calibrated validation | Separate calibrated Random Forest results: 0.50 vs training-selected 0.11, alert outcomes, precision/recall, and training CV calibration metrics |
+
+![Calibrated validation page](screenshots/calibrated-validation.png)
 
 ## Data and interpretation
 
@@ -29,4 +32,4 @@ The report contains an embedded snapshot of the notebook exports, also included 
 - Held-out test set: **2,026 customers**, including **325 churners**.
 - Random Forest: **238 caught**, **87 missed**, **19 false alarms**, **1,682 correct stays**.
 
-The inactivity line joins customer groups, not dates. This snapshot measures retrospective classification; it does not establish a future prediction window. Model scores are not calibrated future churn probabilities. Feature importance describes use in this trained model and does not establish causes or effect direction. The top-five donut shows shares within those five features.
+The inactivity line joins customer groups, not dates. This snapshot measures retrospective classification; it does not establish a future prediction window. The first four pages retain the original baseline model results. The fifth page uses Random Forest with sigmoid calibration from notebook 03. At 0.11 it caught 305 churners, missed 20, and raised 87 false alarms; at 0.50 it caught 267, missed 58, and raised 34 false alarms. The 0.11 threshold was selected on training out-of-fold scores using illustrative 5:1 missed-churn/false-alarm costs. The 2,026 test customers have already been examined: these are reused-test comparisons, not a new independent assessment. Calibration CV tables show training fold means, not final independent performance estimates. Model scores are not verified future churn probabilities. Feature importance describes use in this trained model and does not establish causes or effect direction. The top-five donut shows shares within those five features.

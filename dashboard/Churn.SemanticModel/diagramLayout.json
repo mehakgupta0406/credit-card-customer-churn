@@ -67,6 +67,45 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 74
+          },
+          "nodeIndex": "CalibrationSummary",
+          "nodeLineageTag": "2a2bbf8e-3d16-47eb-abd8-3787629052de",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 62
+          },
+          "nodeIndex": "ValidationMetrics",
+          "nodeLineageTag": "fe248516-f664-4255-9384-52f99f7beafa",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 0
+          },
+          "nodeIndex": "ValidationResults",
+          "nodeLineageTag": "3beb65dc-0665-4ce8-a277-91dc4bc54edc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

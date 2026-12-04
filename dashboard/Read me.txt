@@ -15,6 +15,9 @@ Pages
    the same 2,026 test customers, including prediction mistakes.
 3. What the forest learned: the 10 largest feature importance scores.
 4. Test customer explorer: filter and inspect individual test predictions.
+5. Calibrated validation: threshold tradeoff, alert outcomes, and training
+   CV calibration means for sigmoid-calibrated Random Forest.
+   Reused test set; 5:1 costs are illustrative, not measured bank costs.
 
 Hover over charts for details. Filters update visuals on their page.
 Clear a filter to return to all customers. The overview's narrative

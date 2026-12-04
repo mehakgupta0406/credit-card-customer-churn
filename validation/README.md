@@ -49,5 +49,5 @@ The selected threshold caught **38 additional churners** and produced **53 addit
 - The 2,026-customer test set contains 325 churners and has already been examined in this project. These are **reused-test comparisons**, not a fresh untouched assessment.
 - Neither candidate nor threshold selection uses test labels. Training validation outcomes do guide selection, so their selection scores are not independent final performance estimates.
 - Calibration describes this historical snapshot, not verified probabilities of future churn. Relative costs are illustrative, not measured bank costs or retention treatment effects.
-- The existing Power BI dashboard retains the original baseline snapshot. These extended results are reported separately.
+- The Power BI dashboard retains the original baseline snapshot on its first four pages and reports these extended results on a separate Calibrated validation page.
 - The JSON records Python and scientific library versions. The complete ZIP includes training out-of-fold scores, test predictions, threshold-search results, plots, and the executed notebook. Rerun [notebook 03](../03_model_validation.ipynb) or the [workflow](../.github/workflows/model-validation.yml) to regenerate them.

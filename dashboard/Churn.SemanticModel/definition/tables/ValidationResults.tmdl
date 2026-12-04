@@ -1,0 +1,90 @@
+table ValidationResults
+	lineageTag: 3beb65dc-0665-4ce8-a277-91dc4bc54edc
+
+	measure 'Selected Recall' = CALCULATE(MAX(ValidationResults[Recall]), ValidationResults[Threshold] = 0.11)
+		formatString: 0.00%
+		lineageTag: 5e3e9923-c997-4ca6-85d7-f42b6b69817e
+
+	measure 'Selected Precision' = CALCULATE(MAX(ValidationResults[Precision]), ValidationResults[Threshold] = 0.11)
+		formatString: 0.00%
+		lineageTag: 6bddb052-dd3d-4f44-af58-fc3f37cdde8e
+
+	measure 'Selected Flagged' = CALCULATE(MAX(ValidationResults[Flagged]), ValidationResults[Threshold] = 0.11)
+		formatString: 0
+		lineageTag: 1fadd776-ff70-4f92-97ec-a5bd2bafcac5
+
+	measure 'Selected Cost' = CALCULATE(MAX(ValidationResults[Cost units]), ValidationResults[Threshold] = 0.11)
+		formatString: 0
+		lineageTag: 0b8f81c5-536a-47ab-b373-683b2db0f50a
+
+	column Policy
+		dataType: string
+		lineageTag: 4def9c0e-4cc6-46c3-9017-2ff1f945f4e6
+		summarizeBy: none
+		sourceColumn: Policy
+
+	column Threshold
+		dataType: double
+		formatString: 0.00
+		lineageTag: 05c1701e-8ce5-45c0-8bb8-dc367c1d805b
+		summarizeBy: none
+		sourceColumn: Threshold
+
+	column Precision
+		dataType: double
+		formatString: 0.00%
+		lineageTag: e2ebc1fc-9673-4ab6-b09b-20a8999c7dc9
+		summarizeBy: none
+		sourceColumn: Precision
+
+	column Recall
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 7776d96f-78b4-414b-8453-d67c6164eb80
+		summarizeBy: none
+		sourceColumn: Recall
+
+	column Caught
+		dataType: int64
+		formatString: 0
+		lineageTag: af599031-ec26-4e7e-8c7f-18c2b2d29436
+		summarizeBy: none
+		sourceColumn: Caught
+
+	column Missed
+		dataType: int64
+		formatString: 0
+		lineageTag: f832cae2-b4d9-4609-9469-a85beae6db52
+		summarizeBy: none
+		sourceColumn: Missed
+
+	column 'False alarms'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a957004-5d20-4338-9dfb-6fbb2ec7cca3
+		summarizeBy: none
+		sourceColumn: False alarms
+
+	column Flagged
+		dataType: int64
+		formatString: 0
+		lineageTag: b1bac981-5943-43cb-901b-5d248211381e
+		summarizeBy: none
+		sourceColumn: Flagged
+
+	column 'Cost units'
+		dataType: int64
+		formatString: 0
+		lineageTag: cda6e854-1da4-43b4-a818-66e2d4e66881
+		summarizeBy: none
+		sourceColumn: Cost units
+
+	partition ValidationResults = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("TYy7DsIwDAB/xepsVX7G9s4fMEYZEISpY/l/lIqB5U664XrfbvP9+Bwn0O604dJCZpApZ2nLCMqrCbumtR8bgrRA8ERQQ1BiBBUbCH27z2M+z/kC2pmvLfNiRFJjEbOsKK/V6m/qmr5WjiCEkIGgJQicMcYX", BinaryEncoding.Base64), Compression.Deflate)),
+				    Source = Table.FromRows(Rows, {"Policy", "Threshold", "Precision", "Recall", "Caught", "Missed", "False alarms", "Flagged", "Cost units"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Policy", type text}, {"Threshold", type number}, {"Precision", type number}, {"Recall", type number}, {"Caught", Int64.Type}, {"Missed", Int64.Type}, {"False alarms", Int64.Type}, {"Flagged", Int64.Type}, {"Cost units", Int64.Type}}, "en-US")
+				in
+				    Typed

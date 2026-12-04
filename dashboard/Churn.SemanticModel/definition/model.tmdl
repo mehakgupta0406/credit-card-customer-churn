@@ -10,8 +10,13 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
+annotation PBI_QueryOrder = ["Customers","TestResults","ModelComparison","ModelMetrics","TopFeatures","ValidationResults","ValidationMetrics","CalibrationSummary"]
+
 ref table Customers
 ref table TestResults
 ref table ModelComparison
 ref table ModelMetrics
 ref table TopFeatures
+ref table ValidationResults
+ref table ValidationMetrics
+ref table CalibrationSummary

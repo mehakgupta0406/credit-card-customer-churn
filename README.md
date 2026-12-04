@@ -2,9 +2,9 @@
 
 **Python · SQL · Machine Learning · Power BI**
 
-An end-to-end project that explores credit card customer churn, compares Logistic Regression and Random Forest, and presents the findings in a four-page interactive Power BI dashboard.
+An end-to-end project that explores credit card customer churn, compares Logistic Regression and Random Forest, and presents the findings in a five-page interactive Power BI dashboard.
 
-**Status:** Exploratory analysis, SQL segmentation, Logistic Regression and Random Forest evaluation, prediction exports, and the four-page Power BI dashboard are complete.
+**Status:** Exploratory analysis, SQL segmentation, Logistic Regression and Random Forest evaluation, prediction exports, extended validation (cross-validation, sigmoid calibration, and training-only threshold selection), and the five-page Power BI dashboard are complete.
 
 **[Download the Power BI dashboard](dashboard/Churn-Dashboard.zip?raw=true)** · [Dashboard files and opening instructions](dashboard/README.md)
 
@@ -73,6 +73,16 @@ The derived target, `Churn`, is **1 for attrited customers** and **0 for existin
 | Inactivity | Churn increases from 4.48% at one inactive month to 29.89% at four, then declines. | Inactivity alone does not explain churn. The zero-month group has only 29 customers. |
 
 These findings describe associations. They do not establish the causes of churn or prove that a retention action will work.
+
+## Business recommendations
+
+These are proposed actions to test, based on observed associations rather than established causes.
+
+- **Prioritize engagement reviews:** review low transaction activity and few product relationships alongside other signals. Test relevant service support or engagement outreach rather than assuming that selling another product prevents churn.
+- **Investigate repeated contacts:** examine contact reasons, resolution quality, and timing for frequently contacting customers. The six-contact group contains only 54 customers, so validate the pattern before using it as a rule.
+- **Compare segment size with churn volume:** prioritize investigation by both churn rate and affected customers. Blue cards account for 1,519 churners; the 25% Platinum rate is based on just 20 customers.
+- **Match alerts to capacity:** the calibrated model at 0.11 flags 392 reused-test customers (305 caught, 87 false alarms), compared with 301 at 0.50 (267 caught, 34 false alarms). Choose an operating policy only after obtaining actual costs and contact capacity; the 5:1 weights are illustrative.
+- **Measure retention impact:** evaluate on new dated outcomes, then run a controlled outreach pilot measuring incremental retention and net benefit before scaling.
 
 ## Modeling workflow
 
@@ -150,7 +160,7 @@ Transaction amount and transaction count had the largest Random Forest importanc
 
 The candidate is selected by lowest mean outer-fold log loss, with average precision as a tie-breaker. Its threshold is frozen before evaluating on the existing test set. **That test set has already been examined**, so new results are described as reused-test comparisons, not a fresh untouched final assessment. A new external dataset is needed for stronger independent validation.
 
-Run notebook 03 independently with `bank_churn_prepared.csv`; from a Git clone it also finds the supplied snapshot. It writes separate metrics, predictions, calibration and threshold plots, and a versioned run summary to `validation_results/`. These exports do not replace the baseline results shown in Power BI.
+Run notebook 03 independently with `bank_churn_prepared.csv`; from a Git clone it also finds the supplied snapshot. It writes separate metrics, predictions, calibration and threshold plots, and a versioned run summary to `validation_results/`. These exports also supply the separate Calibrated validation page in Power BI; the original pages retain their baseline results.
 
 The [Model validation workflow](https://github.com/mehakgupta0406/credit-card-customer-churn/actions/workflows/model-validation.yml) runs it in a fresh Linux environment. A successful run provides the executed notebook and generated files under the **model-validation-results** artifact (retained for 30 days). The reference dependencies are in [requirements-validation.txt](requirements-validation.txt).
 
@@ -165,7 +175,7 @@ Using the illustrative 5:1 missed-churn versus false-alarm costs selected a **0.
 | Default threshold 0.50 | 82.15% | 88.70% | 267 | 58 | 34 |
 | Training-selected threshold 0.11 | 93.85% | 77.81% | 305 | 20 | 87 |
 
-The selected threshold catches more churners while producing more false alarms. These are scenario-dependent reused-test results, not a guarantee of future performance. See the permanent [validation report, plots, and executed notebook](validation/README.md), or [download all validation results](validation/model-validation-results.zip?raw=true). The Power BI pages continue to show the original baseline results.
+The selected threshold catches more churners while producing more false alarms. These are scenario-dependent reused-test results, not a guarantee of future performance. See the permanent [validation report, plots, and executed notebook](validation/README.md), or [download all validation results](validation/model-validation-results.zip?raw=true). The Power BI dashboard includes a separate Calibrated validation page; its original four pages retain their baseline results.
 
 ## Power BI dashboard
 
@@ -177,10 +187,11 @@ The dashboard uses a sage, white, blue, and teal palette, with KPI cards, bar ch
 | **Model performance** | Model metrics, customers caught and missed, false alarms, and prediction outcomes |
 | **What the forest learned** | Four importance summary cards, the top 10 features, a top-five mix donut, and a ranked table |
 | **Test customer explorer** | Individual test predictions, actual outcomes, model scores, and result and card filters |
+| **Calibrated validation** | Calibrated Random Forest thresholds, precision/recall, alert counts, training CV calibration metrics, and reused-test limitations |
 
 ### Dashboard screenshots
 
-The customer overview preview appears at the top of this README. The remaining pages are shown below. Download the project to use the filters and tooltips.
+The customer overview preview appears at the top of this README. The remaining pages are shown below, including the separate calibrated validation comparison. Download the project to use the filters and tooltips.
 
 #### Model performance
 
@@ -199,6 +210,12 @@ Explore the top features used by Random Forest, their combined importance, and r
 Inspect individual test predictions alongside actual outcomes and customer activity.
 
 ![Test customer explorer: customer predictions table, filters, prediction outcomes, recall, and false alarms](dashboard/screenshots/test-customer-explorer.png)
+
+#### Calibrated validation
+
+Compare two thresholds for the same sigmoid-calibrated Random Forest, inspect alert outcomes, and review training cross-validation calibration metrics. The test set is reused and the 5:1 costs are illustrative.
+
+![Calibrated validation: threshold comparison, recall and precision, alert outcomes, and training CV metrics](dashboard/screenshots/calibrated-validation.png)
 
 ### Open the dashboard
 
@@ -223,7 +240,7 @@ The report embeds a snapshot of the supplied notebook exports. Refresh reloads t
 | [validation/](validation/) | Verified validation results, calibration and threshold plots, and an executed notebook |
 | [dashboard/](dashboard/) | Editable Power BI project, report definition, semantic model, and opening guide |
 | [dashboard/Churn-Dashboard.zip](dashboard/Churn-Dashboard.zip?raw=true) | Complete downloadable dashboard package |
-| [dashboard/screenshots/](dashboard/screenshots/) | Screenshots of all four dashboard pages |
+| [dashboard/screenshots/](dashboard/screenshots/) | Screenshots of all five dashboard pages |
 | [dashboard/Source data/](dashboard/Source%20data/) | Prepared customers, test predictions, model comparison, and feature importance CSVs |
 
 ## Run the notebooks

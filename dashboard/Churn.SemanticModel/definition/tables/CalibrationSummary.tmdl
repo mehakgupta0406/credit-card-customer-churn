@@ -1,0 +1,32 @@
+table CalibrationSummary
+	lineageTag: 2a2bbf8e-3d16-47eb-abd8-3787629052de
+
+	column Candidate
+		dataType: string
+		lineageTag: 622520e6-c9a6-4d0f-a9ce-5786b8158ef3
+		summarizeBy: none
+		sourceColumn: Candidate
+
+	column 'Log loss'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: f1710be8-b069-45f2-8a9a-943fe293737c
+		summarizeBy: none
+		sourceColumn: Log loss
+
+	column 'Brier score'
+		dataType: double
+		formatString: 0.00000
+		lineageTag: 9e985dc8-6ba4-4212-914b-373ca6f4505b
+		summarizeBy: none
+		sourceColumn: Brier score
+
+	partition CalibrationSummary = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("ZY05ikIBEAWv8jEW7e7Xy+sLGBmZyg9chuHDLDCj9xcXEDQtqKrtdrbeDMvhf/r8/p2Os/kgC0NJsJoMUMLyCqU01DoI0IjycT483PPPYfc17f92p497AF5B8QoRJzxxhSoshRnMkczOW2CzepmrqmaUexSp3nabQ9obRjUVYT3Vt7ciKhApiAY74+4XVaKymmWdqHG8AA==", BinaryEncoding.Base64), Compression.Deflate)),
+				    Source = Table.FromRows(Rows, {"Candidate", "Log loss", "Brier score"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Candidate", type text}, {"Log loss", type number}, {"Brier score", type number}}, "en-US")
+				in
+				    Typed

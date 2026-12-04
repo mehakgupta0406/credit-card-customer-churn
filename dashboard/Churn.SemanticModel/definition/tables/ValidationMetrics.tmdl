@@ -1,0 +1,35 @@
+table ValidationMetrics
+	lineageTag: fe248516-f664-4255-9384-52f99f7beafa
+
+	measure 'Validation Metric Score' = AVERAGE(ValidationMetrics[Score])
+		formatString: 0.0%
+		lineageTag: d1f09944-da3e-45ec-bb75-8d84ce4aaf5b
+
+	column Policy
+		dataType: string
+		lineageTag: feade305-6452-4864-93ec-2f273ee5f57b
+		summarizeBy: none
+		sourceColumn: Policy
+
+	column Metric
+		dataType: string
+		lineageTag: 2cb5499f-566b-4257-b580-3e9f7c0174e5
+		summarizeBy: none
+		sourceColumn: Metric
+
+	column Score
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a413d729-9a72-4604-b78c-e31cfc5f7cf0
+		summarizeBy: none
+		sourceColumn: Score
+
+	partition ValidationMetrics = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("bY27CgIxEAB/ZUkdwuax2d3eDxAtjxRHXOEgKOj5/4JaHJzNVDPMNLmDXefXWAEDofPgjg/ry3O535wHDCKMJUfRXIUZpXnYJyfr8xhfP0XKUuqP9eOfbVhf7QIYYtw/mAVrTKkUUVbS/81mopsDZaHW3g==", BinaryEncoding.Base64), Compression.Deflate)),
+				    Source = Table.FromRows(Rows, {"Policy", "Metric", "Score"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Policy", type text}, {"Metric", type text}, {"Score", type number}}, "en-US")
+				in
+				    Typed
