@@ -12,6 +12,10 @@ An end-to-end project that explores credit card customer churn, compares Logisti
 
 **Preview all five pages:** [Customer overview](dashboard/screenshots/customer-overview.png) · [Model performance](dashboard/screenshots/model-performance.png) · [Feature importance](dashboard/screenshots/feature-importance.png) · [Test customer explorer](dashboard/screenshots/test-customer-explorer.png) · [Calibrated validation](dashboard/screenshots/calibrated-validation.png)
 
+**Calibrated validation dashboard**
+
+[![Calibrated validation dashboard: selected-threshold KPIs, outcome comparison charts, calibration metrics, and decision takeaway](dashboard/screenshots/calibrated-validation.png)](#calibrated-validation)
+
 | Notebook | Contents | Open |
 | --- | --- | --- |
 | [01_data_analysis.ipynb](01_data_analysis.ipynb) | Data checks, preparation, charts, and SQL segmentation | [Google Colab](https://colab.research.google.com/github/mehakgupta0406/credit-card-customer-churn/blob/main/01_data_analysis.ipynb) |
